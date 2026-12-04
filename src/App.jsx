@@ -1,46 +1,62 @@
 
-import './App.css'
+import { useState } from "react";
+import Home from "./pages/Home";
+import Gallery from "./pages/Gallery";
 
 function App() {
+  const [currentPage, setCurrentPage] = useState("home");
+  const [selectedTheme, setSelectedTheme] = useState(null);
+
+  const handleSelectTheme = (theme) => {
+    setSelectedTheme(theme);
+    setCurrentPage("room");
+  };
+
   return (
-    <main className="welcome-page">
-      <nav className="navbar">
-        <div className="brand">
-          <span className="brand-symbol">H.</span>
-          <span>HUMANITY 2046</span>
-        </div>
+    <>
+      {currentPage === "home" && (
+        <Home
+          onEnter={() => setCurrentPage("gallery")}
+        />
+      )}
 
-        <span className="nav-label">THE MUSEUM OF HUMAN ACHIEVEMENTS</span>
+      {currentPage === "gallery" && (
+        <Gallery
+          onSelectTheme={handleSelectTheme}
+          onExit={() => setCurrentPage("home")}
+        />
+      )}
 
-        <span className="nav-year">2006 — 2046</span>
-      </nav>
+      {currentPage === "room" && selectedTheme && (
+        <main
+          style={{
+            minHeight: "100vh",
+            background: "#101820",
+            color: "#D6C5A5",
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            justifyContent: "center",
+            gap: "20px",
+            textAlign: "center",
+            padding: "30px"
+          }}
+        >
+          <p>YOUR SELECTED EXHIBITION</p>
 
-      <section className="hero-section">
-        <p className="eyebrow">A JOURNEY THROUGH HUMAN PROGRESS</p>
+          <h1>{selectedTheme.title}</h1>
 
-        <h1>
-          HUMANITY
-          <span>2046</span>
-        </h1>
+          <p>{selectedTheme.subtitle}</p>
 
-        <p className="hero-description">
-          Forty years of discoveries, innovation and human achievements.
-          Explore the past, understand the present and imagine the future.
-        </p>
-
-        <button className="enter-button">
-          ENTER THE MUSEUM <span>→</span>
-        </button>
-
-        <p className="scroll-label">SCROLL TO EXPLORE</p>
-      </section>
-
-      <footer className="welcome-footer">
-        <span>AN IMMERSIVE DIGITAL EXPERIENCE</span>
-        <span>EST. 2046</span>
-      </footer>
-    </main>
-  )
+          <button
+            onClick={() => setCurrentPage("gallery")}
+          >
+            Back to the Gallery
+          </button>
+        </main>
+      )}
+    </>
+  );
 }
 
-export default App
+export default App;

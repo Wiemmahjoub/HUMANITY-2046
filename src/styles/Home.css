@@ -1,0 +1,335 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.home-page {
+  min-height: 100vh;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  background: #101820;
+  color: #E8E6DF;
+  font-family: 'Montserrat', sans-serif;
+}
+
+/* REAL MUSEUM PHOTOGRAPH */
+
+.museum-background {
+  position: absolute;
+  inset: 0;
+  background-image: url('/assets/images/museum-exterior.jpg');
+  background-position: center 55%;
+  background-size: cover;
+  background-repeat: no-repeat;
+  transform: scale(1.04);
+  animation: reveal-museum 1.8s ease-out both;
+}
+
+.museum-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(9,17,23,0.94) 0%,
+      rgba(9,17,23,0.75) 35%,
+      rgba(9,17,23,0.18) 75%,
+      rgba(9,17,23,0.45) 100%
+    ),
+    linear-gradient(
+      0deg,
+      rgba(9,17,23,0.75),
+      transparent 35%,
+      rgba(9,17,23,0.3)
+    );
+}
+
+/* HEADER */
+
+.home-header {
+  position: relative;
+  z-index: 3;
+  height: 85px;
+  padding: 0 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(214,197,165,0.25);
+}
+
+.home-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+.logo-symbol {
+  color: #D6B77B;
+  font-family: 'Cinzel', serif;
+  font-size: 29px;
+}
+
+.header-label,
+.header-date {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #D6C5A5;
+}
+
+/* WELCOME CONTENT */
+
+.home-content {
+  min-height: calc(100vh - 140px);
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  padding: 55px 9%;
+}
+
+.intro-text {
+  width: min(550px, 100%);
+  animation: content-appear 1.2s ease both;
+}
+
+.overline {
+  color: #D6B77B;
+  font-size: 10px;
+  letter-spacing: 4px;
+  margin-bottom: 24px;
+}
+
+.intro-text h1 {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(52px, 7vw, 92px);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: 3px;
+  text-shadow: 0 5px 25px rgba(0,0,0,0.35);
+}
+
+.intro-text h1 span {
+  display: block;
+  color: #D6B77B;
+}
+
+.gold-line {
+  width: 95px;
+  height: 2px;
+  background: #B89B67;
+  margin: 27px 0;
+}
+
+.intro-description {
+  font-family: 'Cinzel', serif;
+  color: #E8D9BB;
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+.intro-secondary {
+  max-width: 420px;
+  margin-top: 15px;
+  color: #D0D1CD;
+  font-size: 12px;
+  line-height: 2;
+}
+
+/* ENTER BUTTON */
+
+.enter-button {
+  margin-top: 35px;
+  min-width: 245px;
+  padding: 17px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  color: #101820;
+  background: #D6C5A5;
+  border: 1px solid #D6C5A5;
+  cursor: pointer;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  transition: all 0.35s ease;
+}
+
+.enter-button:hover {
+  background: #B89B67;
+  border-color: #B89B67;
+  transform: translateY(-4px);
+  box-shadow: 0 10px 30px rgba(184,155,103,0.25);
+}
+
+.enter-button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.enter-arrow {
+  font-size: 20px;
+}
+
+.entrance-hint {
+  margin-top: 16px;
+  color: #B8B7AD;
+  font-size: 8px;
+  letter-spacing: 3px;
+}
+
+/* ENTRANCE MARKER */
+
+.entrance-marker {
+  position: absolute;
+  right: 9%;
+  bottom: 15%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 13px;
+  color: #E5D5B7;
+  font-size: 8px;
+  letter-spacing: 3px;
+}
+
+.marker-ring {
+  width: 55px;
+  height: 55px;
+  border: 1px solid rgba(214,197,165,0.8);
+  border-radius: 50%;
+  box-shadow: 0 0 25px rgba(214,197,165,0.25);
+  animation: ring-pulse 2.5s infinite;
+}
+
+/* FOOTER */
+
+.home-footer {
+  position: relative;
+  z-index: 3;
+  min-height: 55px;
+  padding: 0 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid rgba(214,197,165,0.2);
+  color: #C5C3B9;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+/* ENTRANCE TRANSITION */
+
+.entrance-transition {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  background: #101820;
+  color: #D6C5A5;
+  font-family: 'Cinzel', serif;
+  font-size: 15px;
+  letter-spacing: 5px;
+  animation: transition-appear 1.1s ease both;
+}
+
+/* ANIMATIONS */
+
+@keyframes reveal-museum {
+  from {
+    opacity: 0.4;
+    transform: scale(1.12);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes content-appear {
+  from {
+    opacity: 0;
+    transform: translateX(-35px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes ring-pulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 15px rgba(214,197,165,0.2);
+  }
+  50% {
+    transform: scale(1.12);
+    box-shadow: 0 0 30px rgba(214,197,165,0.5);
+  }
+}
+
+@keyframes transition-appear {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 750px) {
+  .home-content {
+    padding: 50px 7%;
+  }
+
+  .header-label {
+    display: none;
+  }
+
+  .entrance-marker {
+    display: none;
+  }
+
+  .museum-overlay {
+    background:
+      linear-gradient(
+        90deg,
+        rgba(9,17,23,0.9),
+        rgba(9,17,23,0.55)
+      ),
+      linear-gradient(
+        0deg,
+        rgba(9,17,23,0.7),
+        transparent
+      );
+  }
+}
+
+@media (max-width: 480px) {
+  .home-header {
+    padding: 0 5%;
+  }
+
+  .header-date {
+    font-size: 8px;
+  }
+
+  .intro-text h1 {
+    font-size: 49px;
+  }
+
+  .intro-description {
+    font-size: 15px;
+  }
+
+  .home-footer {
+    font-size: 7px;
+  }
+}
